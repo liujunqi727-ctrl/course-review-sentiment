@@ -1,5 +1,7 @@
 # 课程评价情感分类 | Course Review Sentiment Analysis
 
+**[打开在线演示](https://liujunqi727-ctrl.github.io/course-review-sentiment/)**　·　[课堂扫码体验](examples/demo-qr.png)　·　[示例 CSV](examples/reviews.csv)
+
 ## 浏览器版 · 免安装
 
 下载仓库并解压，双击 [index.html](index.html) 即可离线使用。支持单条评价、CSV 批量分析和结果下载；推理在浏览器内完成，无需 Python、服务器或 GPU。网页内嵌中文 MOOC 模型的特征哈希、IDF 与线性权重，不包含原始评价。若启用 GitHub Pages，请从 `main` 分支根目录发布。
