@@ -1,0 +1,81 @@
+{
+  "source": "https://github.com/HayleyLiu97/ASQP-Dataset-For-Chinese-MOOC-Reviews",
+  "source_note": "Public Chinese MOOC aspect-polarity corpus. The repository has no explicit license file.",
+  "label_note": "Weak document labels: aspect-polarity majority; ties between positive and negative aspects are labeled neutral/balanced. Not manually annotated neutral sentiment.",
+  "privacy_processing": "Removed email, phone, URL, ID-like strings, and names immediately before teacher/professor titles.",
+  "candidate_counts_after_cleaning": {
+    "正面": 6297,
+    "负面": 2211,
+    "中性": 864
+  },
+  "sample_counts": {
+    "正面": 200,
+    "负面": 200,
+    "中性": 200
+  },
+  "split_sizes": {
+    "train": 420,
+    "validation": 90,
+    "test": 90
+  },
+  "model": "Character TF-IDF + LinearSVC",
+  "selected_C": 10.0,
+  "validation_macro_f1": 0.7887158571252009,
+  "test_accuracy": 0.7444444444444445,
+  "test_macro_f1": 0.7464080459770116,
+  "labels_order": [
+    "负面",
+    "中性",
+    "正面"
+  ],
+  "confusion_matrix": [
+    [
+      22,
+      6,
+      2
+    ],
+    [
+      5,
+      22,
+      3
+    ],
+    [
+      1,
+      6,
+      23
+    ]
+  ],
+  "classification_report": {
+    "负面": {
+      "precision": 0.7857142857142857,
+      "recall": 0.7333333333333333,
+      "f1-score": 0.7586206896551724,
+      "support": 30.0
+    },
+    "中性": {
+      "precision": 0.6470588235294118,
+      "recall": 0.7333333333333333,
+      "f1-score": 0.6875,
+      "support": 30.0
+    },
+    "正面": {
+      "precision": 0.8214285714285714,
+      "recall": 0.7666666666666667,
+      "f1-score": 0.7931034482758621,
+      "support": 30.0
+    },
+    "accuracy": 0.7444444444444445,
+    "macro avg": {
+      "precision": 0.7514005602240896,
+      "recall": 0.7444444444444445,
+      "f1-score": 0.7464080459770116,
+      "support": 90.0
+    },
+    "weighted avg": {
+      "precision": 0.7514005602240896,
+      "recall": 0.7444444444444445,
+      "f1-score": 0.7464080459770116,
+      "support": 90.0
+    }
+  }
+}

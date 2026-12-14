@@ -1,0 +1,333 @@
+{
+  "sources": {
+    "mooc": "https://raw.githubusercontent.com/HayleyLiu97/ASQP-Dataset-For-Chinese-MOOC-Reviews/main/MOOC_QUAD_ALL.txt",
+    "icourse": "https://github.com/Applicant-AIED/BERT-POS-DATA",
+    "dataset_metadata_issue": "The repository README's prose assigns the 11,314 manual / 17,393 semi-supervised descriptions to filenames opposite the checked file row counts and folder names. This run uses Supervised/train_supervised.tsv as the manual 11k file based on path and observed rows; pseudo-label file is excluded.",
+    "license_note": "The source repositories do not declare explicit licenses; raw source records stay in the local work directory."
+  },
+  "labels": {
+    "mooc": "positive/negative aspect majority; ties remain weak neutral/balanced labels",
+    "icourse": "binary labels from the manually annotated training file, positive versus negative",
+    "neutral_review_queue": "Blank review_label fields require human adjudication; no new human labels were fabricated."
+  },
+  "preprocessing": {
+    "pii_removal": [
+      "email",
+      "phone",
+      "url",
+      "ID-like strings",
+      "names immediately before teacher/professor titles"
+    ],
+    "deduplication": "Unicode NFKC, whitespace/punctuation/symbol-insensitive exact text keys; conflicting labels removed.",
+    "cross_source_overlap": "MOOC and iCourse train overlap removed; external iCourse test overlaps with either train source removed.",
+    "pseudo_labels": "Excluded from optimized main training because the earlier held-out experiment degraded three-class macro F1."
+  },
+  "cleaned_counts": {
+    "mooc_three_class": {
+      "正面": 6292,
+      "负面": 2211,
+      "中性": 864
+    },
+    "icourse_manual_binary": {
+      "正面": 6069,
+      "负面": 4883
+    },
+    "icourse_external_test": {
+      "正面": 3368,
+      "负面": 905
+    },
+    "neutral_review_queue_rows": 1317,
+    "conflicting_duplicates_removed": {
+      "mooc": 0,
+      "icourse_manual": 8,
+      "icourse_external": 3
+    }
+  },
+  "splits": {
+    "mooc": {
+      "train": 6556,
+      "validation": 1405,
+      "test": 1406
+    },
+    "mooc_text_hashes": {
+      "train": "6d05cb1b3ea148a6955faeecf5accb061bedbb4aafca746ab942a709c38a9370",
+      "validation": "f3aa5545feaa1103ee03a556a7f1456694b58b37d7af7f4a38c64bde7f70cc0b",
+      "test": "55444f5c3e34b23f25b705fb643bf07095df1bd537f33a85b8bf847024da0625"
+    },
+    "icourse": {
+      "train": 9309,
+      "validation": 1643,
+      "external_test": 4273
+    },
+    "icourse_text_hashes": {
+      "train": "6521f59b89abefffc7dece9b842de7d3d4377e4003fdceda4e452618d4af76b7",
+      "validation": "fab258edf8f44a91e2f8c68b412d806f4c2f65699d2ba742645a1be3625e5409",
+      "external_test": "76f5dd63433153bbb946ea77186ea5b36bb220013311289c523ac7a145b27837"
+    }
+  },
+  "model_name": "hfl/rbt3",
+  "max_length": 96,
+  "epochs": 2,
+  "experiments": {
+    "mooc_three_class_tfidf_svm": {
+      "selected_C": 0.1,
+      "validation_macro_f1": 0.7688567279601584,
+      "test": {
+        "rows": 1406,
+        "accuracy": 0.8677098150782361,
+        "macro_f1": 0.76237330435284,
+        "labels_order": [
+          "负面",
+          "中性",
+          "正面"
+        ],
+        "confusion_matrix": [
+          [
+            271,
+            38,
+            23
+          ],
+          [
+            20,
+            73,
+            37
+          ],
+          [
+            33,
+            35,
+            876
+          ]
+        ],
+        "classification_report": {
+          "负面": {
+            "precision": 0.8364197530864198,
+            "recall": 0.8162650602409639,
+            "f1-score": 0.8262195121951219,
+            "support": 332.0
+          },
+          "中性": {
+            "precision": 0.5,
+            "recall": 0.5615384615384615,
+            "f1-score": 0.5289855072463768,
+            "support": 130.0
+          },
+          "正面": {
+            "precision": 0.9358974358974359,
+            "recall": 0.9279661016949152,
+            "f1-score": 0.9319148936170213,
+            "support": 944.0
+          },
+          "accuracy": 0.8677098150782361,
+          "macro avg": {
+            "precision": 0.7574390629946185,
+            "recall": 0.7685898744914469,
+            "f1-score": 0.76237330435284,
+            "support": 1406.0
+          },
+          "weighted avg": {
+            "precision": 0.872104222981416,
+            "recall": 0.8677098150782361,
+            "f1-score": 0.869701745067765,
+            "support": 1406.0
+          }
+        }
+      },
+      "model_file": "optimized_mooc_tfidf_svm.joblib"
+    },
+    "icourse_binary_tfidf_svm": {
+      "selected_C": 1.0,
+      "validation_macro_f1": 0.9270217571331778,
+      "external_test": {
+        "rows": 4273,
+        "accuracy": 0.927919494500351,
+        "macro_f1": 0.8976781577024149,
+        "labels_order": [
+          "负面",
+          "正面"
+        ],
+        "confusion_matrix": [
+          [
+            821,
+            84
+          ],
+          [
+            224,
+            3144
+          ]
+        ],
+        "classification_report": {
+          "负面": {
+            "precision": 0.785645933014354,
+            "recall": 0.907182320441989,
+            "f1-score": 0.8420512820512821,
+            "support": 905.0
+          },
+          "正面": {
+            "precision": 0.9739776951672863,
+            "recall": 0.9334916864608076,
+            "f1-score": 0.9533050333535477,
+            "support": 3368.0
+          },
+          "accuracy": 0.927919494500351,
+          "macro avg": {
+            "precision": 0.8798118140908202,
+            "recall": 0.9203370034513982,
+            "f1-score": 0.8976781577024149,
+            "support": 4273.0
+          },
+          "weighted avg": {
+            "precision": 0.9340899711447251,
+            "recall": 0.927919494500351,
+            "f1-score": 0.9297420460077601,
+            "support": 4273.0
+          }
+        }
+      },
+      "model_file": "optimized_icourse_tfidf_svm.joblib"
+    },
+    "mooc_three_class_chinese_roberta": {
+      "model": "hfl/rbt3 fine-tuned classifier",
+      "device": "cpu",
+      "best_epoch": 2,
+      "epochs": [
+        {
+          "epoch": 1,
+          "mean_train_loss": 0.5950137626834032,
+          "validation_macro_f1": 0.7913764826226098
+        },
+        {
+          "epoch": 2,
+          "mean_train_loss": 0.3846292997528685,
+          "validation_macro_f1": 0.7963235146346852
+        }
+      ],
+      "validation_macro_f1": 0.7963235146346852,
+      "test": {
+        "rows": 1406,
+        "accuracy": 0.864153627311522,
+        "macro_f1": 0.7876151640597242,
+        "labels_order": [
+          "负面",
+          "中性",
+          "正面"
+        ],
+        "confusion_matrix": [
+          [
+            267,
+            52,
+            13
+          ],
+          [
+            7,
+            110,
+            13
+          ],
+          [
+            24,
+            82,
+            838
+          ]
+        ],
+        "classification_report": {
+          "负面": {
+            "precision": 0.8959731543624161,
+            "recall": 0.8042168674698795,
+            "f1-score": 0.8476190476190476,
+            "support": 332.0
+          },
+          "中性": {
+            "precision": 0.45081967213114754,
+            "recall": 0.8461538461538461,
+            "f1-score": 0.5882352941176471,
+            "support": 130.0
+          },
+          "正面": {
+            "precision": 0.9699074074074074,
+            "recall": 0.8877118644067796,
+            "f1-score": 0.9269911504424779,
+            "support": 944.0
+          },
+          "accuracy": 0.864153627311522,
+          "macro avg": {
+            "precision": 0.7722334113003236,
+            "recall": 0.8460275260101685,
+            "f1-score": 0.7876151640597242,
+            "support": 1406.0
+          },
+          "weighted avg": {
+            "precision": 0.9044539382773571,
+            "recall": 0.864153627311522,
+            "f1-score": 0.8769272816945356,
+            "support": 1406.0
+          }
+        }
+      },
+      "model_dir": "outputs/optimized_mooc_chinese_roberta"
+    },
+    "icourse_binary_chinese_roberta": {
+      "model": "hfl/rbt3 fine-tuned classifier",
+      "device": "cpu",
+      "best_epoch": 2,
+      "epochs": [
+        {
+          "epoch": 1,
+          "mean_train_loss": 0.25962598521031977,
+          "validation_macro_f1": 0.9297238411430782
+        },
+        {
+          "epoch": 2,
+          "mean_train_loss": 0.19238630858413183,
+          "validation_macro_f1": 0.9323784829402807
+        }
+      ],
+      "validation_macro_f1": 0.9323784829402807,
+      "test": {
+        "rows": 4273,
+        "accuracy": 0.9513222560262111,
+        "macro_f1": 0.9280831117851958,
+        "labels_order": [
+          "负面",
+          "正面"
+        ],
+        "confusion_matrix": [
+          [
+            818,
+            87
+          ],
+          [
+            121,
+            3247
+          ]
+        ],
+        "classification_report": {
+          "负面": {
+            "precision": 0.8711395101171459,
+            "recall": 0.9038674033149171,
+            "f1-score": 0.8872017353579176,
+            "support": 905.0
+          },
+          "正面": {
+            "precision": 0.9739052189562087,
+            "recall": 0.9640736342042755,
+            "f1-score": 0.9689644882124739,
+            "support": 3368.0
+          },
+          "accuracy": 0.9513222560262111,
+          "macro avg": {
+            "precision": 0.9225223645366774,
+            "recall": 0.9339705187595964,
+            "f1-score": 0.9280831117851958,
+            "support": 4273.0
+          },
+          "weighted avg": {
+            "precision": 0.9521399564943898,
+            "recall": 0.9513222560262111,
+            "f1-score": 0.9516475466413592,
+            "support": 4273.0
+          }
+        }
+      },
+      "model_dir": "outputs/optimized_icourse_chinese_roberta"
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "source": "https://github.com/HayleyLiu97/ASQP-Dataset-For-Chinese-MOOC-Reviews",
+  "source_note": "Public Chinese MOOC aspect-polarity corpus. The repository has no explicit license file.",
+  "label_note": "Weak document labels: aspect-polarity majority; ties between positive and negative aspects are labeled neutral/balanced. Not manually annotated neutral sentiment.",
+  "privacy_processing": "Removed email, phone, URL, ID-like strings, and names immediately before teacher/professor titles.",
+  "candidate_counts_after_cleaning": {
+    "正面": 6297,
+    "负面": 2211,
+    "中性": 864
+  },
+  "used_rows": 9372,
+  "class_counts": {
+    "正面": 6297,
+    "负面": 2211,
+    "中性": 864
+  },
+  "split_sizes": {
+    "train": 6560,
+    "validation": 1406,
+    "test": 1406
+  },
+  "model": "Character TF-IDF + LinearSVC",
+  "selected_C": 0.1,
+  "validation_macro_f1": 0.7728149176112976,
+  "test_accuracy": 0.8812233285917497,
+  "test_macro_f1": 0.7831716365281992,
+  "labels_order": [
+    "负面",
+    "中性",
+    "正面"
+  ],
+  "confusion_matrix": [
+    [
+      280,
+      27,
+      25
+    ],
+    [
+      27,
+      75,
+      27
+    ],
+    [
+      30,
+      31,
+      884
+    ]
+  ],
+  "classification_report": {
+    "负面": {
+      "precision": 0.8308605341246291,
+      "recall": 0.8433734939759037,
+      "f1-score": 0.8370702541106129,
+      "support": 332.0
+    },
+    "中性": {
+      "precision": 0.5639097744360902,
+      "recall": 0.5813953488372093,
+      "f1-score": 0.5725190839694656,
+      "support": 129.0
+    },
+    "正面": {
+      "precision": 0.9444444444444444,
+      "recall": 0.9354497354497354,
+      "f1-score": 0.9399255715045188,
+      "support": 945.0
+    },
+    "accuracy": 0.8812233285917497,
+    "macro avg": {
+      "precision": 0.7797382510017213,
+      "recall": 0.7867395260876161,
+      "f1-score": 0.7831716365281992,
+      "support": 1406.0
+    },
+    "weighted avg": {
+      "precision": 0.8827098564947601,
+      "recall": 0.8812233285917497,
+      "f1-score": 0.8819288415850319,
+      "support": 1406.0
+    }
+  }
+}

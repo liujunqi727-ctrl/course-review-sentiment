@@ -1,0 +1,392 @@
+{
+  "sources": {
+    "chinese_mooc": "https://raw.githubusercontent.com/HayleyLiu97/ASQP-Dataset-For-Chinese-MOOC-Reviews/main/MOOC_QUAD_ALL.txt",
+    "icourse_dataset": "https://github.com/Applicant-AIED/BERT-POS-DATA",
+    "icourse_dataset_notes": "11,314 manually annotated train comments, 17,393 semi-supervised comments (30% manual / 70% generated labels), and labeled test files."
+  },
+  "license_note": "Neither source repository declares an explicit data license; raw reviews are kept in the local work directory, not outputs.",
+  "label_notes": {
+    "icourse": "Dataset examples support label 1=positive and 0=negative; binary labels have no neutral class.",
+    "mooc": "Aspect-polarity majority; positive/negative ties are labeled neutral/balanced. This is weak document-level labeling."
+  },
+  "privacy_processing": "Removed email, phone, URL, ID-like strings, and names immediately before teacher/professor titles.",
+  "dedup_conflict_counts": {
+    "icourse_manual": 3,
+    "icourse_pseudo": 5,
+    "icourse_external_test": 3,
+    "mooc": 0
+  },
+  "data_counts": {
+    "mooc_after_cleaning": {
+      "正面": 6292,
+      "负面": 2209,
+      "中性": 863
+    },
+    "icourse_manual_after_cleaning": {
+      "正面": 6085,
+      "负面": 4797
+    },
+    "icourse_pseudo_after_cleaning": {
+      "正面": 7112,
+      "负面": 6391
+    },
+    "icourse_external_test_after_overlap_removal": {
+      "正面": 3572,
+      "负面": 1178
+    },
+    "mooc_split_sizes": {
+      "train": 6554,
+      "validation": 1405,
+      "test": 1405
+    }
+  },
+  "experiments": {
+    "mooc_3class_svm": {
+      "model": "Character TF-IDF + LinearSVC",
+      "train_rows": 7959,
+      "selected_C": 0.1,
+      "validation_macro_f1": 0.7852334320517849,
+      "mooc_heldout_test": {
+        "rows": 1405,
+        "accuracy": 0.8832740213523131,
+        "macro_f1": 0.7835459032512752,
+        "labels_order": [
+          "负面",
+          "中性",
+          "正面"
+        ],
+        "confusion_matrix": [
+          [
+            280,
+            36,
+            15
+          ],
+          [
+            22,
+            77,
+            31
+          ],
+          [
+            28,
+            32,
+            884
+          ]
+        ],
+        "classification_report": {
+          "负面": {
+            "precision": 0.8484848484848485,
+            "recall": 0.8459214501510574,
+            "f1-score": 0.8472012102874432,
+            "support": 331.0
+          },
+          "中性": {
+            "precision": 0.5310344827586206,
+            "recall": 0.5923076923076923,
+            "f1-score": 0.56,
+            "support": 130.0
+          },
+          "正面": {
+            "precision": 0.9505376344086022,
+            "recall": 0.9364406779661016,
+            "f1-score": 0.9434364994663821,
+            "support": 944.0
+          },
+          "accuracy": 0.8832740213523131,
+          "macro avg": {
+            "precision": 0.7766856552173572,
+            "recall": 0.7915566068082839,
+            "f1-score": 0.7835459032512752,
+            "support": 1405.0
+          },
+          "weighted avg": {
+            "precision": 0.8876800672518335,
+            "recall": 0.8832740213523131,
+            "f1-score": 0.8852865879725327,
+            "support": 1405.0
+          }
+        }
+      },
+      "icourse_external_binary_test": {
+        "rows": 4750,
+        "strict_accuracy_neutral_counts_as_wrong": 0.9027368421052632,
+        "non_neutral_coverage": 0.976421052631579,
+        "accuracy_when_model_predicts_positive_or_negative": 0.9245364381198793,
+        "predicted_neutral": 112
+      },
+      "model_file": "mooc_3class_svm.joblib"
+    },
+    "mooc_plus_icourse_manual_svm": {
+      "model": "Character TF-IDF + LinearSVC",
+      "train_rows": 18841,
+      "selected_C": 0.1,
+      "validation_macro_f1": 0.7772759597021426,
+      "mooc_heldout_test": {
+        "rows": 1405,
+        "accuracy": 0.8818505338078292,
+        "macro_f1": 0.7803168336487661,
+        "labels_order": [
+          "负面",
+          "中性",
+          "正面"
+        ],
+        "confusion_matrix": [
+          [
+            279,
+            36,
+            16
+          ],
+          [
+            21,
+            75,
+            34
+          ],
+          [
+            29,
+            30,
+            885
+          ]
+        ],
+        "classification_report": {
+          "负面": {
+            "precision": 0.8480243161094225,
+            "recall": 0.8429003021148036,
+            "f1-score": 0.8454545454545455,
+            "support": 331.0
+          },
+          "中性": {
+            "precision": 0.5319148936170213,
+            "recall": 0.5769230769230769,
+            "f1-score": 0.5535055350553506,
+            "support": 130.0
+          },
+          "正面": {
+            "precision": 0.946524064171123,
+            "recall": 0.9375,
+            "f1-score": 0.9419904204364024,
+            "support": 944.0
+          },
+          "accuracy": 0.8818505338078292,
+          "macro avg": {
+            "precision": 0.7754877579658556,
+            "recall": 0.7857744596792934,
+            "f1-score": 0.7803168336487661,
+            "support": 1405.0
+          },
+          "weighted avg": {
+            "precision": 0.8849563710889478,
+            "recall": 0.8818505338078292,
+            "f1-score": 0.8833025843378035,
+            "support": 1405.0
+          }
+        }
+      },
+      "icourse_external_binary_test": {
+        "rows": 4750,
+        "strict_accuracy_neutral_counts_as_wrong": 0.9269473684210526,
+        "non_neutral_coverage": 0.9814736842105263,
+        "accuracy_when_model_predicts_positive_or_negative": 0.9444444444444444,
+        "predicted_neutral": 88
+      },
+      "model_file": "mooc_plus_icourse_manual_svm.joblib"
+    },
+    "mooc_plus_manual_and_pseudo_svm": {
+      "model": "Character TF-IDF + LinearSVC",
+      "train_rows": 32344,
+      "selected_C": 0.01,
+      "validation_macro_f1": 0.7566687828566336,
+      "mooc_heldout_test": {
+        "rows": 1405,
+        "accuracy": 0.8476868327402135,
+        "macro_f1": 0.7352552890221555,
+        "labels_order": [
+          "负面",
+          "中性",
+          "正面"
+        ],
+        "confusion_matrix": [
+          [
+            271,
+            39,
+            21
+          ],
+          [
+            27,
+            66,
+            37
+          ],
+          [
+            61,
+            29,
+            854
+          ]
+        ],
+        "classification_report": {
+          "负面": {
+            "precision": 0.754874651810585,
+            "recall": 0.8187311178247734,
+            "f1-score": 0.7855072463768116,
+            "support": 331.0
+          },
+          "中性": {
+            "precision": 0.4925373134328358,
+            "recall": 0.5076923076923077,
+            "f1-score": 0.5,
+            "support": 130.0
+          },
+          "正面": {
+            "precision": 0.9364035087719298,
+            "recall": 0.9046610169491526,
+            "f1-score": 0.9202586206896551,
+            "support": 944.0
+          },
+          "accuracy": 0.8476868327402135,
+          "macro avg": {
+            "precision": 0.7279384913384502,
+            "recall": 0.7436948141554112,
+            "f1-score": 0.7352552890221555,
+            "support": 1405.0
+          },
+          "weighted avg": {
+            "precision": 0.8525681656770633,
+            "recall": 0.8476868327402135,
+            "f1-score": 0.8496277839727823,
+            "support": 1405.0
+          }
+        }
+      },
+      "icourse_external_binary_test": {
+        "rows": 4750,
+        "strict_accuracy_neutral_counts_as_wrong": 0.8848421052631579,
+        "non_neutral_coverage": 0.984,
+        "accuracy_when_model_predicts_positive_or_negative": 0.8992297817715019,
+        "predicted_neutral": 76
+      },
+      "model_file": "mooc_plus_manual_and_pseudo_svm.joblib"
+    },
+    "mooc_plus_manual_and_pseudo_logreg": {
+      "model": "Character TF-IDF + LogisticRegression",
+      "train_rows": 32344,
+      "selected_C": 1.0,
+      "validation_macro_f1": 0.7774121690133806,
+      "mooc_heldout_test": {
+        "rows": 1405,
+        "accuracy": 0.8448398576512456,
+        "macro_f1": 0.7480109262483015,
+        "labels_order": [
+          "负面",
+          "中性",
+          "正面"
+        ],
+        "confusion_matrix": [
+          [
+            271,
+            49,
+            11
+          ],
+          [
+            22,
+            84,
+            24
+          ],
+          [
+            59,
+            53,
+            832
+          ]
+        ],
+        "classification_report": {
+          "负面": {
+            "precision": 0.7698863636363636,
+            "recall": 0.8187311178247734,
+            "f1-score": 0.7935578330893118,
+            "support": 331.0
+          },
+          "中性": {
+            "precision": 0.45161290322580644,
+            "recall": 0.6461538461538462,
+            "f1-score": 0.5316455696202531,
+            "support": 130.0
+          },
+          "正面": {
+            "precision": 0.9596309111880046,
+            "recall": 0.8813559322033898,
+            "f1-score": 0.9188293760353395,
+            "support": 944.0
+          },
+          "accuracy": 0.8448398576512456,
+          "macro avg": {
+            "precision": 0.7270433926833916,
+            "recall": 0.7820802987273364,
+            "f1-score": 0.7480109262483015,
+            "support": 1405.0
+          },
+          "weighted avg": {
+            "precision": 0.8679243017398346,
+            "recall": 0.8448398576512456,
+            "f1-score": 0.8534921692388296,
+            "support": 1405.0
+          }
+        }
+      },
+      "icourse_external_binary_test": {
+        "rows": 4750,
+        "strict_accuracy_neutral_counts_as_wrong": 0.8981052631578947,
+        "non_neutral_coverage": 0.9797894736842105,
+        "accuracy_when_model_predicts_positive_or_negative": 0.9166308551783412,
+        "predicted_neutral": 96
+      },
+      "model_file": "mooc_plus_manual_and_pseudo_logreg.joblib"
+    },
+    "icourse_manual_binary_svm": {
+      "model": "Character TF-IDF + LinearSVC",
+      "train_rows": 10882,
+      "selected_C": 1.0,
+      "validation_macro_f1": 0.9296832279509636,
+      "external_test_rows": 4750,
+      "external_test_accuracy": 0.9332631578947368,
+      "external_test_macro_f1": 0.9136228633382619,
+      "labels_order": [
+        "负面",
+        "正面"
+      ],
+      "confusion_matrix": [
+        [
+          1084,
+          94
+        ],
+        [
+          223,
+          3349
+        ]
+      ],
+      "classification_report": {
+        "负面": {
+          "precision": 0.8293802601377199,
+          "recall": 0.9202037351443124,
+          "f1-score": 0.8724346076458752,
+          "support": 1178.0
+        },
+        "正面": {
+          "precision": 0.9726982282892827,
+          "recall": 0.9375699888017918,
+          "f1-score": 0.9548111190306486,
+          "support": 3572.0
+        },
+        "accuracy": 0.9332631578947368,
+        "macro avg": {
+          "precision": 0.9010392442135013,
+          "recall": 0.9288868619730521,
+          "f1-score": 0.9136228633382619,
+          "support": 4750.0
+        },
+        "weighted avg": {
+          "precision": 0.9371553721876952,
+          "recall": 0.9332631578947368,
+          "f1-score": 0.9343817442072248,
+          "support": 4750.0
+        }
+      },
+      "model_file": "icourse_manual_binary_svm.joblib"
+    }
+  }
+}

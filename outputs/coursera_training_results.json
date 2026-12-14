@@ -1,0 +1,192 @@
+{
+  "source": {
+    "dataset_page": "https://huggingface.co/datasets/MungunshagaiT/coursera-reviews",
+    "download_url": "https://huggingface.co/datasets/MungunshagaiT/coursera-reviews/resolve/main/coursera_reviews_label_3.csv",
+    "license": "No explicit dataset license was present in the repository metadata at training time.",
+    "provenance_note": "The hosting repository does not document the original scrape source or annotation methodology. Kept for local exploratory training only; do not redistribute raw reviews or trained weights without clarifying rights.",
+    "raw_sha256": "5e42b8b2623c0741c2511c9f4f79d0aa0e7e57d383c10238b275c29d0cb2bb37"
+  },
+  "labels": {
+    "mapping": {
+      "0": "负面",
+      "1": "中性",
+      "2": "正面"
+    },
+    "note": "Mapping follows the hosted three-class variant. The paired binary variant collapses neutral and positive, so it was not used."
+  },
+  "cleaning": {
+    "raw_rows": 107018,
+    "missing_rows_filtered": 0,
+    "invalid_label_rows_filtered": 0,
+    "invalid_text_rows_filtered": 751,
+    "conflicting_duplicate_groups_removed": 74,
+    "conflicting_duplicate_rows_removed": 3514,
+    "duplicate_rows_removed": 6589,
+    "clean_rows": 96164,
+    "labels": {
+      "正面": 87006,
+      "中性": 4805,
+      "负面": 4353
+    }
+  },
+  "class_counts": {
+    "正面": 87006,
+    "中性": 4805,
+    "负面": 4353
+  },
+  "split_rows": {
+    "train": 67314,
+    "validation": 14425,
+    "test": 14425
+  },
+  "model_name": "distilbert/distilbert-base-uncased",
+  "max_length": 128,
+  "epochs": 2,
+  "experiments": {
+    "coursera_english_tfidf_svm": {
+      "selected_C": 0.1,
+      "validation_macro_f1": 0.6426225590995694,
+      "test": {
+        "rows": 14425,
+        "accuracy": 0.915840554592721,
+        "macro_f1": 0.6450992218365529,
+        "labels_order": [
+          "负面",
+          "中性",
+          "正面"
+        ],
+        "confusion_matrix": [
+          [
+            412,
+            108,
+            133
+          ],
+          [
+            149,
+            264,
+            308
+          ],
+          [
+            121,
+            395,
+            12535
+          ]
+        ],
+        "classification_report": {
+          "负面": {
+            "precision": 0.6041055718475073,
+            "recall": 0.6309341500765697,
+            "f1-score": 0.6172284644194757,
+            "support": 653.0
+          },
+          "中性": {
+            "precision": 0.34419817470664926,
+            "recall": 0.36615811373092927,
+            "f1-score": 0.3548387096774194,
+            "support": 721.0
+          },
+          "正面": {
+            "precision": 0.9660141800246609,
+            "recall": 0.960462799785457,
+            "f1-score": 0.9632304914127636,
+            "support": 13051.0
+          },
+          "accuracy": 0.915840554592721,
+          "macro avg": {
+            "precision": 0.6381059755262725,
+            "recall": 0.6525183545309853,
+            "f1-score": 0.6450992218365529,
+            "support": 14425.0
+          },
+          "weighted avg": {
+            "precision": 0.9185510492812315,
+            "recall": 0.915840554592721,
+            "f1-score": 0.9171584083446319,
+            "support": 14425.0
+          }
+        }
+      },
+      "model_file": "coursera_english_tfidf_svm.joblib"
+    },
+    "coursera_english_distilbert": {
+      "model": "distilbert/distilbert-base-uncased",
+      "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "precision": "bfloat16",
+      "best_epoch": 2,
+      "epochs": [
+        {
+          "epoch": 1,
+          "mean_train_loss": 0.6227365497945889,
+          "validation_macro_f1": 0.6394362990400635
+        },
+        {
+          "epoch": 2,
+          "mean_train_loss": 0.5108830497273467,
+          "validation_macro_f1": 0.6546242577236803
+        }
+      ],
+      "validation_macro_f1": 0.6546242577236803,
+      "test": {
+        "rows": 14425,
+        "accuracy": 0.8677989601386482,
+        "macro_f1": 0.6559768887085929,
+        "labels_order": [
+          "负面",
+          "中性",
+          "正面"
+        ],
+        "confusion_matrix": [
+          [
+            472,
+            169,
+            12
+          ],
+          [
+            144,
+            483,
+            94
+          ],
+          [
+            119,
+            1369,
+            11563
+          ]
+        ],
+        "classification_report": {
+          "负面": {
+            "precision": 0.6421768707482993,
+            "recall": 0.7228177641653905,
+            "f1-score": 0.6801152737752162,
+            "support": 653.0
+          },
+          "中性": {
+            "precision": 0.23899059871350817,
+            "recall": 0.6699029126213593,
+            "f1-score": 0.3522975929978118,
+            "support": 721.0
+          },
+          "正面": {
+            "precision": 0.9909161024937869,
+            "recall": 0.8859857482185273,
+            "f1-score": 0.9355177993527508,
+            "support": 13051.0
+          },
+          "accuracy": 0.8677989601386482,
+          "macro avg": {
+            "precision": 0.6240278573185315,
+            "recall": 0.7595688083350923,
+            "f1-score": 0.6559768887085929,
+            "support": 14425.0
+          },
+          "weighted avg": {
+            "precision": 0.9375459113980931,
+            "recall": 0.8677989601386482,
+            "f1-score": 0.8948051741892125,
+            "support": 14425.0
+          }
+        }
+      },
+      "model_dir": "outputs/coursera_english_distilbert"
+    }
+  }
+}

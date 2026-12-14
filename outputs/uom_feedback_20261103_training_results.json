@@ -1,0 +1,513 @@
+{
+  "run_date": "2026-11-03",
+  "source": {
+    "dataset": "NLPC-UOM/Student_feedback_analysis_dataset",
+    "revision": "3aa628742261837ea5e9d5e658a7ddd9a6f4f317",
+    "retrieved_date": "2026-11-03",
+    "cache": "work/uom_student_feedback/3aa628742261837ea5e9d5e658a7ddd9a6f4f317",
+    "paper": "https://aclanthology.org/2022.lrec-1.219/",
+    "license_note": "Dataset README declares MIT; preserve scholarly citation and verify source terms before redistribution.",
+    "files": [
+      {
+        "file": "Annotated Student Feedback Data/Annotator_1/Annotated_part_1/Final_Dataset_tsv.xmi",
+        "url": "https://huggingface.co/datasets/NLPC-UOM/Student_feedback_analysis_dataset/resolve/3aa628742261837ea5e9d5e658a7ddd9a6f4f317/Annotated%20Student%20Feedback%20Data/Annotator_1/Annotated_part_1/Final_Dataset_tsv.xmi",
+        "bytes": 10878965,
+        "sha256": "9c7fb20b59cfc74e5b4f10c95a6baffcbabec70d8e394b2f64d7f2ab24048fad",
+        "document_labels": {
+          "Neutral": 158,
+          "Positive": 393,
+          "Negative": 95,
+          "MISSING": 2
+        }
+      },
+      {
+        "file": "Annotated Student Feedback Data/Annotator_1/Annotated_part_2/ratemy_professor_data_from_sorted_list_shuffle_1.xmi",
+        "url": "https://huggingface.co/datasets/NLPC-UOM/Student_feedback_analysis_dataset/resolve/3aa628742261837ea5e9d5e658a7ddd9a6f4f317/Annotated%20Student%20Feedback%20Data/Annotator_1/Annotated_part_2/ratemy_professor_data_from_sorted_list_shuffle_1.xmi",
+        "bytes": 2406322,
+        "sha256": "7d4d778b54dcc245fd2d45ec4ae0bccb79cb57524abcd06dd33f4dd516eb4457",
+        "document_labels": {
+          "Positive": 211,
+          "Neutral": 51,
+          "Negative": 85
+        }
+      },
+      {
+        "file": "Annotated Student Feedback Data/Annotator_2/Annotated_part_3/Final_Dataset_tsv.xmi",
+        "url": "https://huggingface.co/datasets/NLPC-UOM/Student_feedback_analysis_dataset/resolve/3aa628742261837ea5e9d5e658a7ddd9a6f4f317/Annotated%20Student%20Feedback%20Data/Annotator_2/Annotated_part_3/Final_Dataset_tsv.xmi",
+        "bytes": 10574200,
+        "sha256": "b2c4587d0a37566ec73390603f9423977fb2cfefa664d47ae91e7656e47bde3b",
+        "document_labels": {
+          "Positive": 141,
+          "Neutral": 34,
+          "Negative": 73
+        }
+      },
+      {
+        "file": "Annotated Student Feedback Data/Annotator_2/Annotated_part_4/ratemy_professor_data_from_sorted_list_shuffle_1.xmi",
+        "url": "https://huggingface.co/datasets/NLPC-UOM/Student_feedback_analysis_dataset/resolve/3aa628742261837ea5e9d5e658a7ddd9a6f4f317/Annotated%20Student%20Feedback%20Data/Annotator_2/Annotated_part_4/ratemy_professor_data_from_sorted_list_shuffle_1.xmi",
+        "bytes": 2684524,
+        "sha256": "e68c124d90808b36e571eb5b8e834aa60b0fb127aef54cf03953702f95c1ded4",
+        "document_labels": {
+          "Neutral": 65,
+          "Negative": 144,
+          "Positive": 430,
+          "MISSING": 1
+        }
+      },
+      {
+        "file": "Annotated Student Feedback Data/Annotator_2/Annotated_part_5/additional_100_of_rate_my_proffesor.xmi",
+        "url": "https://huggingface.co/datasets/NLPC-UOM/Student_feedback_analysis_dataset/resolve/3aa628742261837ea5e9d5e658a7ddd9a6f4f317/Annotated%20Student%20Feedback%20Data/Annotator_2/Annotated_part_5/additional_100_of_rate_my_proffesor.xmi",
+        "bytes": 264761,
+        "sha256": "66f252faedf46f012f617233a11a8dd6385528f48fa741d9e97b5da7e8462d31",
+        "document_labels": {
+          "Positive": 67,
+          "Negative": 26,
+          "Neutral": 7
+        }
+      },
+      {
+        "file": "Annotated Student Feedback Data/Annotator_3/Annotated_part_6/Final_Dataset_tsv.xmi",
+        "url": "https://huggingface.co/datasets/NLPC-UOM/Student_feedback_analysis_dataset/resolve/3aa628742261837ea5e9d5e658a7ddd9a6f4f317/Annotated%20Student%20Feedback%20Data/Annotator_3/Annotated_part_6/Final_Dataset_tsv.xmi",
+        "bytes": 10967916,
+        "sha256": "4b73dde3b38c0599125d8040965160ef987791d68c91b8cc3ed0a2a31025169a",
+        "document_labels": {
+          "Positive": 512,
+          "Negative": 138,
+          "Neutral": 329,
+          "MISSING": 8
+        }
+      },
+      {
+        "file": "README.md",
+        "url": "https://huggingface.co/datasets/NLPC-UOM/Student_feedback_analysis_dataset/resolve/3aa628742261837ea5e9d5e658a7ddd9a6f4f317/README.md",
+        "bytes": 1457,
+        "sha256": "9adaa9163da36038bc5d6b597234e18da9882ca54b93c7d47ca94cc0e949fb28"
+      },
+      {
+        "file": "code_for_read_annotated_data.py",
+        "url": "https://huggingface.co/datasets/NLPC-UOM/Student_feedback_analysis_dataset/resolve/3aa628742261837ea5e9d5e658a7ddd9a6f4f317/code_for_read_annotated_data.py",
+        "bytes": 1787,
+        "sha256": "361ac73896806b4a02d4988f01ddea22d3a9bbee462f07b6658de76195d1c7ea"
+      }
+    ]
+  },
+  "preparation_report": "training_data_local_only/uom_feedback_20261103/preparation_report.json",
+  "new_unique_rows": 2809,
+  "split_rows": {
+    "test": 402,
+    "validation": 402,
+    "train": 2005
+  },
+  "class_counts": {
+    "positive": 1679,
+    "neutral": 574,
+    "negative": 556
+  },
+  "base_model": "outputs/student_feedback_english_distilbert",
+  "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "precision": "torch.bfloat16",
+  "max_length": 256,
+  "config": {
+    "epochs_requested": 6,
+    "epochs_completed": 4,
+    "learning_rate": 1e-05,
+    "batch_size": 16,
+    "class_weighted_loss": true,
+    "seed": 20261103,
+    "patience": 2,
+    "optimizer_resumed": false,
+    "selection": "validation macro-F1 only, includes baseline epoch 0"
+  },
+  "baseline_validation": {
+    "rows": 402,
+    "accuracy": 0.7860696517412935,
+    "macro_f1": 0.7301740949544375,
+    "labels_order": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "confusion_matrix": [
+      [
+        66,
+        8,
+        6
+      ],
+      [
+        16,
+        43,
+        23
+      ],
+      [
+        8,
+        25,
+        207
+      ]
+    ],
+    "classification_report": {
+      "negative": {
+        "precision": 0.7333333333333333,
+        "recall": 0.825,
+        "f1-score": 0.7764705882352941,
+        "support": 80.0
+      },
+      "neutral": {
+        "precision": 0.5657894736842105,
+        "recall": 0.524390243902439,
+        "f1-score": 0.5443037974683544,
+        "support": 82.0
+      },
+      "positive": {
+        "precision": 0.8771186440677966,
+        "recall": 0.8625,
+        "f1-score": 0.8697478991596639,
+        "support": 240.0
+      },
+      "accuracy": 0.7860696517412935,
+      "macro avg": {
+        "precision": 0.7254138170284468,
+        "recall": 0.7372967479674797,
+        "f1-score": 0.7301740949544375,
+        "support": 402.0
+      },
+      "weighted avg": {
+        "precision": 0.784999696728963,
+        "recall": 0.7860696517412935,
+        "f1-score": 0.7848011299739999,
+        "support": 402.0
+      }
+    }
+  },
+  "baseline_test": {
+    "rows": 402,
+    "accuracy": 0.7761194029850746,
+    "macro_f1": 0.7095048265612491,
+    "labels_order": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "confusion_matrix": [
+      [
+        64,
+        13,
+        3
+      ],
+      [
+        15,
+        37,
+        30
+      ],
+      [
+        4,
+        25,
+        211
+      ]
+    ],
+    "classification_report": {
+      "negative": {
+        "precision": 0.7710843373493976,
+        "recall": 0.8,
+        "f1-score": 0.7852760736196319,
+        "support": 80.0
+      },
+      "neutral": {
+        "precision": 0.49333333333333335,
+        "recall": 0.45121951219512196,
+        "f1-score": 0.4713375796178344,
+        "support": 82.0
+      },
+      "positive": {
+        "precision": 0.8647540983606558,
+        "recall": 0.8791666666666667,
+        "f1-score": 0.871900826446281,
+        "support": 240.0
+      },
+      "accuracy": 0.7761194029850746,
+      "macro avg": {
+        "precision": 0.7097239230144622,
+        "recall": 0.7101287262872629,
+        "f1-score": 0.7095048265612491,
+        "support": 402.0
+      },
+      "weighted avg": {
+        "precision": 0.7703509052931405,
+        "recall": 0.7761194029850746,
+        "f1-score": 0.7729551387197522,
+        "support": 402.0
+      }
+    }
+  },
+  "epoch_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6054973934614469,
+      "validation_macro_f1": 0.8002140646243744
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.43648158232607537,
+      "validation_macro_f1": 0.8073487997019034
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.32279636193480754,
+      "validation_macro_f1": 0.7921588897883893
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.22867143229537068,
+      "validation_macro_f1": 0.7997027104704714
+    }
+  ],
+  "best_epoch": 2,
+  "validation": {
+    "rows": 402,
+    "accuracy": 0.8407960199004975,
+    "macro_f1": 0.8073487997019034,
+    "labels_order": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "confusion_matrix": [
+      [
+        71,
+        4,
+        5
+      ],
+      [
+        11,
+        56,
+        15
+      ],
+      [
+        4,
+        25,
+        211
+      ]
+    ],
+    "classification_report": {
+      "negative": {
+        "precision": 0.8255813953488372,
+        "recall": 0.8875,
+        "f1-score": 0.8554216867469879,
+        "support": 80.0
+      },
+      "neutral": {
+        "precision": 0.6588235294117647,
+        "recall": 0.6829268292682927,
+        "f1-score": 0.6706586826347305,
+        "support": 82.0
+      },
+      "positive": {
+        "precision": 0.9134199134199135,
+        "recall": 0.8791666666666667,
+        "f1-score": 0.8959660297239915,
+        "support": 240.0
+      },
+      "accuracy": 0.8407960199004975,
+      "macro avg": {
+        "precision": 0.7992749460601717,
+        "recall": 0.816531165311653,
+        "f1-score": 0.8073487997019034,
+        "support": 402.0
+      },
+      "weighted avg": {
+        "precision": 0.844007015573261,
+        "recall": 0.8407960199004975,
+        "f1-score": 0.8419392886805097,
+        "support": 402.0
+      }
+    }
+  },
+  "test": {
+    "rows": 402,
+    "accuracy": 0.8233830845771144,
+    "macro_f1": 0.7845090580056459,
+    "labels_order": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "confusion_matrix": [
+      [
+        67,
+        12,
+        1
+      ],
+      [
+        9,
+        54,
+        19
+      ],
+      [
+        3,
+        27,
+        210
+      ]
+    ],
+    "classification_report": {
+      "negative": {
+        "precision": 0.8481012658227848,
+        "recall": 0.8375,
+        "f1-score": 0.8427672955974843,
+        "support": 80.0
+      },
+      "neutral": {
+        "precision": 0.5806451612903226,
+        "recall": 0.6585365853658537,
+        "f1-score": 0.6171428571428571,
+        "support": 82.0
+      },
+      "positive": {
+        "precision": 0.9130434782608695,
+        "recall": 0.875,
+        "f1-score": 0.8936170212765957,
+        "support": 240.0
+      },
+      "accuracy": 0.8233830845771144,
+      "macro avg": {
+        "precision": 0.780596635124659,
+        "recall": 0.7903455284552846,
+        "f1-score": 0.7845090580056459,
+        "support": 402.0
+      },
+      "weighted avg": {
+        "precision": 0.8323170131199948,
+        "recall": 0.8233830845771144,
+        "f1-score": 0.8271024453728756,
+        "support": 402.0
+      }
+    }
+  },
+  "previous_student_feedback_test": {
+    "rows": 96,
+    "baseline": {
+      "rows": 96,
+      "accuracy": 0.8229166666666666,
+      "macro_f1": 0.7582750452315669,
+      "labels_order": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          12,
+          7,
+          1
+        ],
+        [
+          3,
+          15,
+          1
+        ],
+        [
+          0,
+          5,
+          52
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.8,
+          "recall": 0.6,
+          "f1-score": 0.6857142857142857,
+          "support": 20.0
+        },
+        "neutral": {
+          "precision": 0.5555555555555556,
+          "recall": 0.7894736842105263,
+          "f1-score": 0.6521739130434783,
+          "support": 19.0
+        },
+        "positive": {
+          "precision": 0.9629629629629629,
+          "recall": 0.9122807017543859,
+          "f1-score": 0.9369369369369369,
+          "support": 57.0
+        },
+        "accuracy": 0.8229166666666666,
+        "macro avg": {
+          "precision": 0.7728395061728395,
+          "recall": 0.7672514619883041,
+          "f1-score": 0.7582750452315669,
+          "support": 96.0
+        },
+        "weighted avg": {
+          "precision": 0.8483796296296297,
+          "recall": 0.8229166666666666,
+          "f1-score": 0.8282395361199709,
+          "support": 96.0
+        }
+      }
+    },
+    "after": {
+      "rows": 96,
+      "accuracy": 0.78125,
+      "macro_f1": 0.7326469326469326,
+      "labels_order": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          13,
+          6,
+          1
+        ],
+        [
+          4,
+          15,
+          0
+        ],
+        [
+          0,
+          10,
+          47
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.7647058823529411,
+          "recall": 0.65,
+          "f1-score": 0.7027027027027027,
+          "support": 20.0
+        },
+        "neutral": {
+          "precision": 0.4838709677419355,
+          "recall": 0.7894736842105263,
+          "f1-score": 0.6,
+          "support": 19.0
+        },
+        "positive": {
+          "precision": 0.9791666666666666,
+          "recall": 0.8245614035087719,
+          "f1-score": 0.8952380952380953,
+          "support": 57.0
+        },
+        "accuracy": 0.78125,
+        "macro avg": {
+          "precision": 0.7425811722538477,
+          "recall": 0.7546783625730994,
+          "f1-score": 0.7326469326469326,
+          "support": 96.0
+        },
+        "weighted avg": {
+          "precision": 0.8364600628557874,
+          "recall": 0.78125,
+          "f1-score": 0.7966940154440154,
+          "support": 96.0
+        }
+      }
+    }
+  },
+  "model_dir": "outputs/uom_feedback_20261103_english_distilbert",
+  "limitations": [
+    "Original human document labels retained; neutral follows source annotation convention.",
+    "No course identifiers available; splits are not course-disjoint.",
+    "Historical overlap audit checks normalized text; semantic paraphrases may remain."
+  ]
+}

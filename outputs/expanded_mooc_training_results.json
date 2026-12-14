@@ -1,0 +1,681 @@
+{
+  "sources": {
+    "paper": "https://doi.org/10.1371/journal.pone.0298675",
+    "repository": "https://github.com/XueHao-23/MOOC-reviews",
+    "repository_commit": "1550b1ce43130b0a7c10ca1995a9fe7440972712",
+    "article_data_statement": "Article describes 40,906 student reviews from 39 China University MOOC courses, published 2018-02-03 through 2021-05-02.",
+    "license_note": "The repository has no separate dataset license file. This copy is kept local for research/training; do not redistribute the raw reviews without clarifying rights.",
+    "raw_file_sha256": {
+      "all_comments.txt": "360c5072fbcfe8d5bff164af0efa1cfc8ac211f5c58cfd54122ad3fb3dfc17f5",
+      "comments_ratingDict.txt": "caa43dd32e377d6e3b69a9ce39dccbe13241c221d4b33ea0279a85aa323a609a"
+    }
+  },
+  "labels": {
+    "rating_mapping": {
+      "1-2": "负面",
+      "3": "中性",
+      "4-5": "正面"
+    },
+    "note": "Three classes derive directly from students' 1-5 star ratings; this differs from the old MOOC aspect-polarity majority weak labels."
+  },
+  "cleaning": {
+    "raw_rows": 40906,
+    "invalid_rows_filtered": 743,
+    "conflicting_duplicate_groups_removed": 165,
+    "clean_rows_before_cross_source_dedup": 22059
+  },
+  "new_rows_after_legacy_overlap_removal": 22024,
+  "new_class_counts": {
+    "正面": 21183,
+    "中性": 397,
+    "负面": 444
+  },
+  "new_split_rows": {
+    "train": 17619,
+    "validation": 2202,
+    "test": 2203
+  },
+  "combined_split_rows": {
+    "train": 24175,
+    "validation": 3607,
+    "new_source_test": 2203,
+    "legacy_mooc_test": 1406
+  },
+  "device_mode": "cuda",
+  "model_name": "hfl/rbt3",
+  "epochs": 2,
+  "experiments": {
+    "expanded_tfidf_svm": {
+      "selected_C": 1.0,
+      "validation_macro_f1": 0.7012726057344443,
+      "new_source_test": {
+        "rows": 2203,
+        "accuracy": 0.9378120744439401,
+        "macro_f1": 0.47266001284577136,
+        "labels_order": [
+          "负面",
+          "中性",
+          "正面"
+        ],
+        "confusion_matrix": [
+          [
+            26,
+            1,
+            18
+          ],
+          [
+            13,
+            2,
+            24
+          ],
+          [
+            48,
+            33,
+            2038
+          ]
+        ],
+        "classification_report": {
+          "负面": {
+            "precision": 0.2988505747126437,
+            "recall": 0.5777777777777777,
+            "f1-score": 0.3939393939393939,
+            "support": 45.0
+          },
+          "中性": {
+            "precision": 0.05555555555555555,
+            "recall": 0.05128205128205128,
+            "f1-score": 0.05333333333333334,
+            "support": 39.0
+          },
+          "正面": {
+            "precision": 0.9798076923076923,
+            "recall": 0.9617744218971213,
+            "f1-score": 0.9707073112645868,
+            "support": 2119.0
+          },
+          "accuracy": 0.9378120744439401,
+          "macro avg": {
+            "precision": 0.4447379408586305,
+            "recall": 0.5302780836523168,
+            "f1-score": 0.47266001284577136,
+            "support": 2203.0
+          },
+          "weighted avg": {
+            "precision": 0.9495358341029214,
+            "recall": 0.9378120744439401,
+            "f1-score": 0.942685458600514,
+            "support": 2203.0
+          }
+        }
+      },
+      "legacy_mooc_test": {
+        "rows": 1406,
+        "accuracy": 0.8520625889046942,
+        "macro_f1": 0.7261696658402373,
+        "labels_order": [
+          "负面",
+          "中性",
+          "正面"
+        ],
+        "confusion_matrix": [
+          [
+            242,
+            39,
+            51
+          ],
+          [
+            20,
+            59,
+            51
+          ],
+          [
+            27,
+            20,
+            897
+          ]
+        ],
+        "classification_report": {
+          "负面": {
+            "precision": 0.8373702422145328,
+            "recall": 0.7289156626506024,
+            "f1-score": 0.7793880837359098,
+            "support": 332.0
+          },
+          "中性": {
+            "precision": 0.5,
+            "recall": 0.45384615384615384,
+            "f1-score": 0.47580645161290325,
+            "support": 130.0
+          },
+          "正面": {
+            "precision": 0.8978978978978979,
+            "recall": 0.9502118644067796,
+            "f1-score": 0.9233144621718992,
+            "support": 944.0
+          },
+          "accuracy": 0.8520625889046942,
+          "macro avg": {
+            "precision": 0.7450893800374768,
+            "recall": 0.7109912269678453,
+            "f1-score": 0.7261696658402373,
+            "support": 1406.0
+          },
+          "weighted avg": {
+            "precision": 0.8468154594813945,
+            "recall": 0.8520625889046942,
+            "f1-score": 0.8479520162164099,
+            "support": 1406.0
+          }
+        }
+      },
+      "model_file": "expanded_mooc_tfidf_svm.joblib"
+    },
+    "expanded_chinese_roberta": {
+      "model": "hfl/rbt3 fine-tuned classifier",
+      "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "precision": "bfloat16",
+      "best_epoch": 2,
+      "epochs": [
+        {
+          "epoch": 1,
+          "mean_train_loss": 0.7523278824659588,
+          "validation_macro_f1": 0.7288445279387646
+        },
+        {
+          "epoch": 2,
+          "mean_train_loss": 0.6802437850249491,
+          "validation_macro_f1": 0.7341534794017682
+        }
+      ],
+      "validation_macro_f1": 0.7341534794017682,
+      "new_source_test": {
+        "rows": 2203,
+        "accuracy": 0.9223785746709033,
+        "macro_f1": 0.4588844590368981,
+        "labels_order": [
+          "负面",
+          "中性",
+          "正面"
+        ],
+        "confusion_matrix": [
+          [
+            28,
+            1,
+            16
+          ],
+          [
+            12,
+            3,
+            24
+          ],
+          [
+            79,
+            39,
+            2001
+          ]
+        ],
+        "classification_report": {
+          "负面": {
+            "precision": 0.23529411764705882,
+            "recall": 0.6222222222222222,
+            "f1-score": 0.34146341463414637,
+            "support": 45.0
+          },
+          "中性": {
+            "precision": 0.06976744186046512,
+            "recall": 0.07692307692307693,
+            "f1-score": 0.07317073170731707,
+            "support": 39.0
+          },
+          "正面": {
+            "precision": 0.9804017638412543,
+            "recall": 0.9443133553563001,
+            "f1-score": 0.9620192307692308,
+            "support": 2119.0
+          },
+          "accuracy": 0.9223785746709033,
+          "macro avg": {
+            "precision": 0.42848777444959274,
+            "recall": 0.5478195515005331,
+            "f1-score": 0.4588844590368981,
+            "support": 2203.0
+          },
+          "weighted avg": {
+            "precision": 0.9490606005929612,
+            "recall": 0.9223785746709033,
+            "f1-score": 0.9336079265524838,
+            "support": 2203.0
+          }
+        }
+      },
+      "legacy_mooc_test": {
+        "rows": 1406,
+        "accuracy": 0.8812233285917497,
+        "macro_f1": 0.7954029814871001,
+        "labels_order": [
+          "负面",
+          "中性",
+          "正面"
+        ],
+        "confusion_matrix": [
+          [
+            279,
+            38,
+            15
+          ],
+          [
+            13,
+            89,
+            28
+          ],
+          [
+            33,
+            40,
+            871
+          ]
+        ],
+        "classification_report": {
+          "负面": {
+            "precision": 0.8584615384615385,
+            "recall": 0.8403614457831325,
+            "f1-score": 0.8493150684931506,
+            "support": 332.0
+          },
+          "中性": {
+            "precision": 0.5329341317365269,
+            "recall": 0.6846153846153846,
+            "f1-score": 0.5993265993265994,
+            "support": 130.0
+          },
+          "正面": {
+            "precision": 0.9529540481400438,
+            "recall": 0.9226694915254238,
+            "f1-score": 0.93756727664155,
+            "support": 944.0
+          },
+          "accuracy": 0.8812233285917497,
+          "macro avg": {
+            "precision": 0.781449906112703,
+            "recall": 0.8158821073079804,
+            "f1-score": 0.7954029814871001,
+            "support": 1406.0
+          },
+          "weighted avg": {
+            "precision": 0.8918060379368283,
+            "recall": 0.8812233285917497,
+            "f1-score": 0.8854541748234759,
+            "support": 1406.0
+          }
+        }
+      },
+      "model_dir": "outputs/expanded_mooc_chinese_roberta"
+    }
+  },
+  "baseline_comparison": {
+    "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "new_source_test": {
+      "optimized_tfidf_svm": {
+        "rows": 2203,
+        "accuracy": 0.8883340898774399,
+        "macro_f1": 0.4099017740222853,
+        "labels_order": [
+          "负面",
+          "中性",
+          "正面"
+        ],
+        "confusion_matrix": [
+          [
+            29,
+            1,
+            15
+          ],
+          [
+            16,
+            2,
+            21
+          ],
+          [
+            158,
+            35,
+            1926
+          ]
+        ],
+        "classification_report": {
+          "负面": {
+            "precision": 0.14285714285714285,
+            "recall": 0.6444444444444445,
+            "f1-score": 0.23387096774193547,
+            "support": 45.0
+          },
+          "中性": {
+            "precision": 0.05263157894736842,
+            "recall": 0.05128205128205128,
+            "f1-score": 0.05194805194805195,
+            "support": 39.0
+          },
+          "正面": {
+            "precision": 0.981651376146789,
+            "recall": 0.9089193015573384,
+            "f1-score": 0.9438863023768684,
+            "support": 2119.0
+          },
+          "accuracy": 0.8883340898774399,
+          "macro avg": {
+            "precision": 0.3923800326504334,
+            "recall": 0.5348819324279447,
+            "f1-score": 0.4099017740222853,
+            "support": 2203.0
+          },
+          "weighted avg": {
+            "precision": 0.9480710254482817,
+            "recall": 0.8883340898774399,
+            "f1-score": 0.9135929379532207,
+            "support": 2203.0
+          }
+        }
+      },
+      "optimized_chinese_roberta": {
+        "rows": 2203,
+        "accuracy": 0.8815251929187472,
+        "macro_f1": 0.4392247092726233,
+        "labels_order": [
+          "负面",
+          "中性",
+          "正面"
+        ],
+        "confusion_matrix": [
+          [
+            30,
+            3,
+            12
+          ],
+          [
+            13,
+            7,
+            19
+          ],
+          [
+            136,
+            78,
+            1905
+          ]
+        ],
+        "classification_report": {
+          "负面": {
+            "precision": 0.16759776536312848,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.26785714285714285,
+            "support": 45.0
+          },
+          "中性": {
+            "precision": 0.07954545454545454,
+            "recall": 0.1794871794871795,
+            "f1-score": 0.11023622047244094,
+            "support": 39.0
+          },
+          "正面": {
+            "precision": 0.9839876033057852,
+            "recall": 0.899008966493629,
+            "f1-score": 0.9395807644882861,
+            "support": 2119.0
+          },
+          "accuracy": 0.8815251929187472,
+          "macro avg": {
+            "precision": 0.410376941071456,
+            "recall": 0.5817209375491584,
+            "f1-score": 0.4392247092726233,
+            "support": 2203.0
+          },
+          "weighted avg": {
+            "precision": 0.951300001622139,
+            "recall": 0.8815251929187472,
+            "f1-score": 0.9111776777020767,
+            "support": 2203.0
+          }
+        }
+      }
+    },
+    "legacy_mooc_test": {
+      "optimized_tfidf_svm": {
+        "rows": 1406,
+        "accuracy": 0.8677098150782361,
+        "macro_f1": 0.76237330435284,
+        "labels_order": [
+          "负面",
+          "中性",
+          "正面"
+        ],
+        "confusion_matrix": [
+          [
+            271,
+            38,
+            23
+          ],
+          [
+            20,
+            73,
+            37
+          ],
+          [
+            33,
+            35,
+            876
+          ]
+        ],
+        "classification_report": {
+          "负面": {
+            "precision": 0.8364197530864198,
+            "recall": 0.8162650602409639,
+            "f1-score": 0.8262195121951219,
+            "support": 332.0
+          },
+          "中性": {
+            "precision": 0.5,
+            "recall": 0.5615384615384615,
+            "f1-score": 0.5289855072463768,
+            "support": 130.0
+          },
+          "正面": {
+            "precision": 0.9358974358974359,
+            "recall": 0.9279661016949152,
+            "f1-score": 0.9319148936170213,
+            "support": 944.0
+          },
+          "accuracy": 0.8677098150782361,
+          "macro avg": {
+            "precision": 0.7574390629946185,
+            "recall": 0.7685898744914469,
+            "f1-score": 0.76237330435284,
+            "support": 1406.0
+          },
+          "weighted avg": {
+            "precision": 0.872104222981416,
+            "recall": 0.8677098150782361,
+            "f1-score": 0.869701745067765,
+            "support": 1406.0
+          }
+        }
+      },
+      "optimized_chinese_roberta": {
+        "rows": 1406,
+        "accuracy": 0.864153627311522,
+        "macro_f1": 0.7876151640597242,
+        "labels_order": [
+          "负面",
+          "中性",
+          "正面"
+        ],
+        "confusion_matrix": [
+          [
+            267,
+            52,
+            13
+          ],
+          [
+            7,
+            110,
+            13
+          ],
+          [
+            24,
+            82,
+            838
+          ]
+        ],
+        "classification_report": {
+          "负面": {
+            "precision": 0.8959731543624161,
+            "recall": 0.8042168674698795,
+            "f1-score": 0.8476190476190476,
+            "support": 332.0
+          },
+          "中性": {
+            "precision": 0.45081967213114754,
+            "recall": 0.8461538461538461,
+            "f1-score": 0.5882352941176471,
+            "support": 130.0
+          },
+          "正面": {
+            "precision": 0.9699074074074074,
+            "recall": 0.8877118644067796,
+            "f1-score": 0.9269911504424779,
+            "support": 944.0
+          },
+          "accuracy": 0.864153627311522,
+          "macro avg": {
+            "precision": 0.7722334113003236,
+            "recall": 0.8460275260101685,
+            "f1-score": 0.7876151640597242,
+            "support": 1406.0
+          },
+          "weighted avg": {
+            "precision": 0.9044539382773571,
+            "recall": 0.864153627311522,
+            "f1-score": 0.8769272816945356,
+            "support": 1406.0
+          }
+        }
+      },
+      "expanded_tfidf_svm": {
+        "rows": 1406,
+        "accuracy": 0.8520625889046942,
+        "macro_f1": 0.7261696658402373,
+        "labels_order": [
+          "负面",
+          "中性",
+          "正面"
+        ],
+        "confusion_matrix": [
+          [
+            242,
+            39,
+            51
+          ],
+          [
+            20,
+            59,
+            51
+          ],
+          [
+            27,
+            20,
+            897
+          ]
+        ],
+        "classification_report": {
+          "负面": {
+            "precision": 0.8373702422145328,
+            "recall": 0.7289156626506024,
+            "f1-score": 0.7793880837359098,
+            "support": 332.0
+          },
+          "中性": {
+            "precision": 0.5,
+            "recall": 0.45384615384615384,
+            "f1-score": 0.47580645161290325,
+            "support": 130.0
+          },
+          "正面": {
+            "precision": 0.8978978978978979,
+            "recall": 0.9502118644067796,
+            "f1-score": 0.9233144621718992,
+            "support": 944.0
+          },
+          "accuracy": 0.8520625889046942,
+          "macro avg": {
+            "precision": 0.7450893800374768,
+            "recall": 0.7109912269678453,
+            "f1-score": 0.7261696658402373,
+            "support": 1406.0
+          },
+          "weighted avg": {
+            "precision": 0.8468154594813945,
+            "recall": 0.8520625889046942,
+            "f1-score": 0.8479520162164099,
+            "support": 1406.0
+          }
+        }
+      },
+      "expanded_chinese_roberta": {
+        "rows": 1406,
+        "accuracy": 0.8812233285917497,
+        "macro_f1": 0.7954029814871001,
+        "labels_order": [
+          "负面",
+          "中性",
+          "正面"
+        ],
+        "confusion_matrix": [
+          [
+            279,
+            38,
+            15
+          ],
+          [
+            13,
+            89,
+            28
+          ],
+          [
+            33,
+            40,
+            871
+          ]
+        ],
+        "classification_report": {
+          "负面": {
+            "precision": 0.8584615384615385,
+            "recall": 0.8403614457831325,
+            "f1-score": 0.8493150684931506,
+            "support": 332.0
+          },
+          "中性": {
+            "precision": 0.5329341317365269,
+            "recall": 0.6846153846153846,
+            "f1-score": 0.5993265993265994,
+            "support": 130.0
+          },
+          "正面": {
+            "precision": 0.9529540481400438,
+            "recall": 0.9226694915254238,
+            "f1-score": 0.93756727664155,
+            "support": 944.0
+          },
+          "accuracy": 0.8812233285917497,
+          "macro avg": {
+            "precision": 0.781449906112703,
+            "recall": 0.8158821073079804,
+            "f1-score": 0.7954029814871001,
+            "support": 1406.0
+          },
+          "weighted avg": {
+            "precision": 0.8918060379368283,
+            "recall": 0.8812233285917497,
+            "f1-score": 0.8854541748234759,
+            "support": 1406.0
+          }
+        }
+      }
+    }
+  }
+}

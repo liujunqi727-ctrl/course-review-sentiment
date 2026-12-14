@@ -1,0 +1,609 @@
+{
+  "sources": {
+    "new_dataset_page": "https://huggingface.co/datasets/majdm433/coursera-processed-dataset",
+    "new_download_url": "https://huggingface.co/datasets/majdm433/coursera-processed-dataset/resolve/02104067acc83e0d156462b6f0703d50c66c11ed/cleaned_coursera_data.csv",
+    "new_repository_commit": "02104067acc83e0d156462b6f0703d50c66c11ed",
+    "new_dataset_license": "No explicit dataset license declared in the repository metadata.",
+    "new_dataset_license_note": "The dataset listing was updated in 2026, but the review dates span the range recorded below and the repository does not declare a dataset license. Local exploratory use only; verify rights before redistribution.",
+    "old_dataset_page": "https://huggingface.co/datasets/MungunshagaiT/coursera-reviews",
+    "old_dataset_license": "No explicit license declared in the repository metadata.",
+    "new_raw_sha256": "d6e068b64e067de8aff360f744542c4f1b4618d0b5355d84596934f887154215"
+  },
+  "labels": {
+    "rating_mapping": {
+      "1-2": "负面",
+      "3": "中性",
+      "4-5": "正面"
+    },
+    "note": "Uses original review text and star rating; reviewer names, course names, URLs, and other metadata are excluded from model features."
+  },
+  "cleaning": {
+    "previous_coursera_source": {
+      "raw_rows": 107018,
+      "missing_rows_filtered": 0,
+      "invalid_label_rows_filtered": 0,
+      "invalid_text_rows_filtered": 751,
+      "conflicting_duplicate_groups_removed": 74,
+      "conflicting_duplicate_rows_removed": 3514,
+      "duplicate_rows_removed": 6589,
+      "clean_rows": 96164,
+      "labels": {
+        "正面": 87006,
+        "中性": 4805,
+        "负面": 4353
+      }
+    },
+    "new_coursera_source": {
+      "raw_rows": 519886,
+      "missing_rows_filtered": 0,
+      "invalid_rating_rows_filtered": 0,
+      "short_or_long_text_rows_filtered": 2997,
+      "conflicting_duplicate_groups_removed": 471,
+      "conflicting_duplicate_rows_removed": 48360,
+      "same_label_duplicate_rows_removed": 32710,
+      "overlap_with_previous_coursera_data_removed": 47246,
+      "clean_rows_after_cross_source_dedup": 388573,
+      "rating_counts_after_cleaning": {
+        "1": 5411,
+        "2": 5050,
+        "3": 14475,
+        "4": 62460,
+        "5": 301177
+      },
+      "label_counts_after_cleaning": {
+        "正面": 363637,
+        "负面": 10461,
+        "中性": 14475
+      },
+      "review_date_min": "2015-08-07",
+      "review_date_max": "2020-10-10",
+      "unique_courses": 603
+    }
+  },
+  "split_rows": {
+    "new_source_train": 324319,
+    "new_source_validation": 32044,
+    "new_source_course_holdout_test": 32210,
+    "old_source_train_added": 67314,
+    "old_source_validation_added": 14425,
+    "legacy_coursera_test": 14425,
+    "combined_train": 391633,
+    "combined_validation": 46469,
+    "new_source_unique_courses": 603,
+    "course_group_overlap": 0
+  },
+  "class_counts": {
+    "new_source": {
+      "正面": 363637,
+      "负面": 10461,
+      "中性": 14475
+    },
+    "combined_train": {
+      "正面": 364183,
+      "中性": 15594,
+      "负面": 11856
+    },
+    "combined_validation": {
+      "正面": 43350,
+      "中性": 1718,
+      "负面": 1401
+    }
+  },
+  "model_name": "distilbert/distilbert-base-uncased",
+  "max_length": 128,
+  "epochs": 2,
+  "experiments": {
+    "updated_coursera_english_tfidf_svm": {
+      "selected_C": 0.1,
+      "validation_macro_f1": 0.6354491797100341,
+      "new_source_course_holdout": {
+        "rows": 32210,
+        "accuracy": 0.9349580875504502,
+        "macro_f1": 0.6326072733074005,
+        "labels_order": [
+          "负面",
+          "中性",
+          "正面"
+        ],
+        "confusion_matrix": [
+          [
+            549,
+            194,
+            161
+          ],
+          [
+            235,
+            478,
+            534
+          ],
+          [
+            270,
+            701,
+            29088
+          ]
+        ],
+        "classification_report": {
+          "负面": {
+            "precision": 0.5208728652751423,
+            "recall": 0.6073008849557522,
+            "f1-score": 0.5607763023493361,
+            "support": 904.0
+          },
+          "中性": {
+            "precision": 0.3481427530954115,
+            "recall": 0.38331996792301526,
+            "f1-score": 0.3648854961832061,
+            "support": 1247.0
+          },
+          "正面": {
+            "precision": 0.9766645401739247,
+            "recall": 0.9676968628364218,
+            "f1-score": 0.9721600213896594,
+            "support": 30059.0
+          },
+          "accuracy": 0.9349580875504502,
+          "macro avg": {
+            "precision": 0.6152267195148261,
+            "recall": 0.6527725719050631,
+            "f1-score": 0.6326072733074005,
+            "support": 32210.0
+          },
+          "weighted avg": {
+            "precision": 0.9395393510216302,
+            "recall": 0.9349580875504502,
+            "f1-score": 0.9371037588952509,
+            "support": 32210.0
+          }
+        }
+      },
+      "legacy_coursera_test": {
+        "rows": 14425,
+        "accuracy": 0.9215944540727903,
+        "macro_f1": 0.6659977844353597,
+        "labels_order": [
+          "负面",
+          "中性",
+          "正面"
+        ],
+        "confusion_matrix": [
+          [
+            415,
+            147,
+            91
+          ],
+          [
+            137,
+            306,
+            278
+          ],
+          [
+            99,
+            379,
+            12573
+          ]
+        ],
+        "classification_report": {
+          "负面": {
+            "precision": 0.6374807987711214,
+            "recall": 0.6355283307810107,
+            "f1-score": 0.6365030674846626,
+            "support": 653.0
+          },
+          "中性": {
+            "precision": 0.36778846153846156,
+            "recall": 0.42441054091539526,
+            "f1-score": 0.3940759819703799,
+            "support": 721.0
+          },
+          "正面": {
+            "precision": 0.9714881780250347,
+            "recall": 0.9633744540648226,
+            "f1-score": 0.9674143038510368,
+            "support": 13051.0
+          },
+          "accuracy": 0.9215944540727903,
+          "macro avg": {
+            "precision": 0.6589191461115392,
+            "recall": 0.6744377752537428,
+            "f1-score": 0.6659977844353597,
+            "support": 14425.0
+          },
+          "weighted avg": {
+            "precision": 0.9261935981817333,
+            "recall": 0.9215944540727903,
+            "f1-score": 0.9237774256934496,
+            "support": 14425.0
+          }
+        }
+      },
+      "model_file": "coursera_updated_english_tfidf_svm.joblib"
+    },
+    "updated_coursera_english_distilbert": {
+      "model": "distilbert/distilbert-base-uncased",
+      "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "precision": "bfloat16",
+      "continued_from_epoch": 1,
+      "best_epoch": 2,
+      "epochs": [
+        {
+          "epoch": 1,
+          "mean_train_loss": 0.635116936387078,
+          "validation_macro_f1": 0.6649916707898615
+        },
+        {
+          "epoch": 2,
+          "mean_train_loss": 0.563563380299853,
+          "validation_macro_f1": 0.6822677130192493
+        }
+      ],
+      "validation_macro_f1": 0.6822677130192493,
+      "new_source_course_holdout": {
+        "rows": 32210,
+        "accuracy": 0.9321639242471282,
+        "macro_f1": 0.6744819217770089,
+        "labels_order": [
+          "负面",
+          "中性",
+          "正面"
+        ],
+        "confusion_matrix": [
+          [
+            549,
+            272,
+            83
+          ],
+          [
+            184,
+            730,
+            333
+          ],
+          [
+            105,
+            1208,
+            28746
+          ]
+        ],
+        "classification_report": {
+          "负面": {
+            "precision": 0.6551312649164678,
+            "recall": 0.6073008849557522,
+            "f1-score": 0.6303099885189437,
+            "support": 904.0
+          },
+          "中性": {
+            "precision": 0.33031674208144796,
+            "recall": 0.5854049719326383,
+            "f1-score": 0.42233150130170666,
+            "support": 1247.0
+          },
+          "正面": {
+            "precision": 0.9857348604348124,
+            "recall": 0.9563192388303005,
+            "f1-score": 0.9708042755103764,
+            "support": 30059.0
+          },
+          "accuracy": 0.9321639242471282,
+          "macro avg": {
+            "precision": 0.6570609558109094,
+            "recall": 0.7163416985728971,
+            "f1-score": 0.6744819217770089,
+            "support": 32210.0
+          },
+          "weighted avg": {
+            "precision": 0.9510818941530605,
+            "recall": 0.9321639242471282,
+            "f1-score": 0.9400140741791604,
+            "support": 32210.0
+          }
+        }
+      },
+      "legacy_coursera_test": {
+        "rows": 14425,
+        "accuracy": 0.9242980935875217,
+        "macro_f1": 0.7028800812976645,
+        "labels_order": [
+          "负面",
+          "中性",
+          "正面"
+        ],
+        "confusion_matrix": [
+          [
+            401,
+            227,
+            25
+          ],
+          [
+            90,
+            441,
+            190
+          ],
+          [
+            42,
+            518,
+            12491
+          ]
+        ],
+        "classification_report": {
+          "负面": {
+            "precision": 0.7523452157598499,
+            "recall": 0.6140888208269525,
+            "f1-score": 0.6762225969645869,
+            "support": 653.0
+          },
+          "中性": {
+            "precision": 0.3718381112984823,
+            "recall": 0.6116504854368932,
+            "f1-score": 0.4625065547981122,
+            "support": 721.0
+          },
+          "正面": {
+            "precision": 0.9830788603809224,
+            "recall": 0.9570914106198759,
+            "f1-score": 0.9699110921302947,
+            "support": 13051.0
+          },
+          "accuracy": 0.9242980935875217,
+          "macro avg": {
+            "precision": 0.7024207291464183,
+            "recall": 0.7276102389612406,
+            "f1-score": 0.7028800812976645,
+            "support": 14425.0
+          },
+          "weighted avg": {
+            "precision": 0.9420824201711478,
+            "recall": 0.9242980935875217,
+            "f1-score": 0.9312547830308346,
+            "support": 14425.0
+          }
+        }
+      },
+      "model_dir": "outputs/coursera_updated_english_distilbert"
+    }
+  },
+  "baselines": {
+    "old_tfidf_svm": {
+      "new_source_course_holdout": {
+        "rows": 32210,
+        "accuracy": 0.9308910276311705,
+        "macro_f1": 0.6032266915411747,
+        "labels_order": [
+          "负面",
+          "中性",
+          "正面"
+        ],
+        "confusion_matrix": [
+          [
+            529,
+            136,
+            239
+          ],
+          [
+            284,
+            393,
+            570
+          ],
+          [
+            320,
+            677,
+            29062
+          ]
+        ],
+        "classification_report": {
+          "负面": {
+            "precision": 0.46690203000882613,
+            "recall": 0.5851769911504425,
+            "f1-score": 0.5193912616593029,
+            "support": 904.0
+          },
+          "中性": {
+            "precision": 0.32587064676616917,
+            "recall": 0.3151563753007217,
+            "f1-score": 0.3204239706481859,
+            "support": 1247.0
+          },
+          "正面": {
+            "precision": 0.9729168758997021,
+            "recall": 0.9668318972687049,
+            "f1-score": 0.9698648423160354,
+            "support": 30059.0
+          },
+          "accuracy": 0.9308910276311705,
+          "macro avg": {
+            "precision": 0.5885631842248992,
+            "recall": 0.6223884212399563,
+            "f1-score": 0.6032266915411747,
+            "support": 32210.0
+          },
+          "weighted avg": {
+            "precision": 0.9336649644307525,
+            "recall": 0.9308910276311705,
+            "f1-score": 0.9320790340613475,
+            "support": 32210.0
+          }
+        }
+      },
+      "legacy_coursera_test": {
+        "rows": 14425,
+        "accuracy": 0.915840554592721,
+        "macro_f1": 0.6450992218365529,
+        "labels_order": [
+          "负面",
+          "中性",
+          "正面"
+        ],
+        "confusion_matrix": [
+          [
+            412,
+            108,
+            133
+          ],
+          [
+            149,
+            264,
+            308
+          ],
+          [
+            121,
+            395,
+            12535
+          ]
+        ],
+        "classification_report": {
+          "负面": {
+            "precision": 0.6041055718475073,
+            "recall": 0.6309341500765697,
+            "f1-score": 0.6172284644194757,
+            "support": 653.0
+          },
+          "中性": {
+            "precision": 0.34419817470664926,
+            "recall": 0.36615811373092927,
+            "f1-score": 0.3548387096774194,
+            "support": 721.0
+          },
+          "正面": {
+            "precision": 0.9660141800246609,
+            "recall": 0.960462799785457,
+            "f1-score": 0.9632304914127636,
+            "support": 13051.0
+          },
+          "accuracy": 0.915840554592721,
+          "macro avg": {
+            "precision": 0.6381059755262725,
+            "recall": 0.6525183545309853,
+            "f1-score": 0.6450992218365529,
+            "support": 14425.0
+          },
+          "weighted avg": {
+            "precision": 0.9185510492812315,
+            "recall": 0.915840554592721,
+            "f1-score": 0.9171584083446319,
+            "support": 14425.0
+          }
+        }
+      }
+    },
+    "old_distilbert": {
+      "new_source_course_holdout": {
+        "rows": 32210,
+        "accuracy": 0.8700093138776778,
+        "macro_f1": 0.6048197389335112,
+        "labels_order": [
+          "负面",
+          "中性",
+          "正面"
+        ],
+        "confusion_matrix": [
+          [
+            608,
+            247,
+            49
+          ],
+          [
+            263,
+            806,
+            178
+          ],
+          [
+            312,
+            3138,
+            26609
+          ]
+        ],
+        "classification_report": {
+          "负面": {
+            "precision": 0.5139475908706678,
+            "recall": 0.672566371681416,
+            "f1-score": 0.582654528030666,
+            "support": 904.0
+          },
+          "中性": {
+            "precision": 0.19231686948222382,
+            "recall": 0.6463512429831596,
+            "f1-score": 0.29643251195292386,
+            "support": 1247.0
+          },
+          "正面": {
+            "precision": 0.9915412132955731,
+            "recall": 0.8852257227452677,
+            "f1-score": 0.9353721768169435,
+            "support": 30059.0
+          },
+          "accuracy": 0.8700093138776778,
+          "macro avg": {
+            "precision": 0.5659352245494883,
+            "recall": 0.7347144458032812,
+            "f1-score": 0.6048197389335112,
+            "support": 32210.0
+          },
+          "weighted avg": {
+            "precision": 0.9471954389581821,
+            "recall": 0.8700093138776778,
+            "f1-score": 0.9007365196735648,
+            "support": 32210.0
+          }
+        }
+      },
+      "legacy_coursera_test": {
+        "rows": 14425,
+        "accuracy": 0.8677989601386482,
+        "macro_f1": 0.6559768887085929,
+        "labels_order": [
+          "负面",
+          "中性",
+          "正面"
+        ],
+        "confusion_matrix": [
+          [
+            472,
+            169,
+            12
+          ],
+          [
+            144,
+            483,
+            94
+          ],
+          [
+            119,
+            1369,
+            11563
+          ]
+        ],
+        "classification_report": {
+          "负面": {
+            "precision": 0.6421768707482993,
+            "recall": 0.7228177641653905,
+            "f1-score": 0.6801152737752162,
+            "support": 653.0
+          },
+          "中性": {
+            "precision": 0.23899059871350817,
+            "recall": 0.6699029126213593,
+            "f1-score": 0.3522975929978118,
+            "support": 721.0
+          },
+          "正面": {
+            "precision": 0.9909161024937869,
+            "recall": 0.8859857482185273,
+            "f1-score": 0.9355177993527508,
+            "support": 13051.0
+          },
+          "accuracy": 0.8677989601386482,
+          "macro avg": {
+            "precision": 0.6240278573185315,
+            "recall": 0.7595688083350923,
+            "f1-score": 0.6559768887085929,
+            "support": 14425.0
+          },
+          "weighted avg": {
+            "precision": 0.9375459113980931,
+            "recall": 0.8677989601386482,
+            "f1-score": 0.8948051741892125,
+            "support": 14425.0
+          }
+        }
+      }
+    }
+  }
+}
