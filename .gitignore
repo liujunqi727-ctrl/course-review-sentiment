@@ -1,0 +1,29 @@
+# 本地数据集
+work/
+data/
+training_data_local_only/
+
+# 模型权重
+*.joblib
+*.safetensors
+*.pt
+*.pth
+*.bin
+outputs/*_distilbert/
+outputs/*_roberta/
+
+# 环境与缓存
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.log
+.env
+.env.*
+
+# 数据文件
+*.csv
+*.tsv
+*.xlsx
+*.zip
+!examples/reviews.csv
